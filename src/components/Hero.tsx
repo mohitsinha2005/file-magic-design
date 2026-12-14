@@ -75,10 +75,7 @@ const Hero = ({ profileImage, isVisible = true }: HeroProps) => {
                 variants={itemVariants}
                 className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-xl"
               >
-                A dedicated professional pursuing BCA and BS in Data Science, specializing in 
-                transforming complex datasets into actionable business insights. Proficient in 
-                Machine Learning, predictive analytics, and data-driven decision making with 
-                a commitment to delivering scalable AI solutions.
+                I’m pursuing a BCA and a BS in Data Science, with a focus on Python, analytics, and practical AI. I enjoy turning complex data into clear, useful insights.
               </motion.p>
 
               {/* Action Buttons */}
