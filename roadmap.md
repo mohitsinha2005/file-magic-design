@@ -14,5 +14,5 @@
 - [x] Correct the Professional Profile portrait crop and alignment.
 - [x] Refine portrait 3D motion without reducing performance or accessibility.
 - [x] Verify portraits and motion on desktop and mobile.
-- [ ] Replace the downloadable resume with the uploaded PDF and verify it downloads as a PDF.
-- [ ] Finish the professional visual cleanup and check desktop and phone layouts.
+- [x] Replace the downloadable resume with the uploaded PDF and verify it downloads as a PDF.
+- [x] Finish the professional visual cleanup and check desktop and phone layouts.
