@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet";
 import mohitcloudPreview from "@/assets/mohitcloud-preview.png";
 import mohitmedaiPreview from "@/assets/mohitmedai-preview.jpg";
+import neuroroutePreview from "@/assets/projects/neuroroute-preview.png.asset.json";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Rocket, Clock, Code, Database, Brain, Plus, ExternalLink, Globe, Cloud, HeartPulse } from "lucide-react";
 import Navigation from "@/components/Navigation";
@@ -147,6 +148,61 @@ const ProjectsPage = () => {
 
                 <div className="flex flex-wrap gap-2">
                   {["AI", "Healthcare", "Machine Learning", "React", "Netlify"].map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary border border-primary/20"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="https://neuroroute07.netlify.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block max-w-4xl mx-auto"
+          >
+            <div data-tilt className="relative rounded-3xl border border-border/40 bg-card/60 backdrop-blur-md overflow-hidden hover:border-primary/60 hover:shadow-[0_0_60px_-15px_hsl(var(--primary)/0.3)] transition-all duration-500">
+              <div className="relative overflow-hidden bg-background">
+                <AspectRatio ratio={16 / 9}>
+                  <img
+                    src={neuroroutePreview.url}
+                    alt="NeuroRoute adaptive AI inference platform homepage"
+                    className="w-full h-full object-contain"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-card/35 via-transparent to-transparent" />
+                </AspectRatio>
+              </div>
+              <div className="relative p-4 sm:p-6 md:p-10">
+                <div className="flex items-start justify-between gap-4 mb-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 sm:w-14 sm:h-14 shrink-0 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                      <Brain size={28} className="text-white" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-2xl md:text-3xl font-bold text-foreground group-hover:text-primary transition-colors font-heading">
+                        NeuroRoute
+                      </h3>
+                      <div className="flex items-center gap-1.5 mt-1 min-w-0">
+                        <Globe size={14} className="text-primary/70 shrink-0" />
+                        <span className="text-xs sm:text-sm text-primary/70 font-mono break-all">neuroroute07.netlify.app</span>
+                      </div>
+                    </div>
+                  </div>
+                  <ExternalLink size={20} className="text-muted-foreground group-hover:text-primary transition-colors mt-2 shrink-0" />
+                </div>
+
+                <p className="text-muted-foreground leading-relaxed mb-6 max-w-2xl">
+                  An adaptive AI inference platform that routes each request to an appropriate model tier, with retrieval, tools, and confidence checks to escalate when needed.
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {["Adaptive AI", "Model Routing", "Inference", "AI Systems"].map((tag) => (
                     <span
                       key={tag}
                       className="px-3 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary border border-primary/20"

@@ -10,6 +10,7 @@ import certCoursera from "@/assets/certificates/cert-coursera-business.png";
 import certDeloitte from "@/assets/certificates/cert-deloitte-data-analytics.jpg";
 import certBritishAirways from "@/assets/certificates/cert-british-airways-data-science.jpg";
 import certInternship from "@/assets/certificates/cert-vertihub-internship.png";
+import certSpectovHackathon from "@/assets/certificates/spectov-national-hackathon-participant-badge.png.asset.json";
 
 const certifications = [
   {
@@ -18,6 +19,13 @@ const certifications = [
     date: "June 2026",
     image: certInternship,
     description: "Completed a professional Software Intern tenure (Apr–Jun 2026), contributing to the design and implementation of the Vertiport Management System.",
+  },
+  {
+    title: "Spectov National Hackathon ’26 — Participant Badge",
+    issuer: "Spectov National Hackathon",
+    date: "2026",
+    image: certSpectovHackathon.url,
+    description: "Participant badge for SNH’26, with AI, web development, and app development represented on the event badge.",
   },
   {
     title: "Deloitte Data Analytics Job Simulation",

@@ -16,3 +16,5 @@
 - [x] Verify portraits and motion on desktop and mobile.
 - [x] Replace the downloadable resume with the uploaded PDF and verify it downloads as a PDF.
 - [x] Finish the professional visual cleanup and check desktop and phone layouts.
+- [ ] Add NeuroRoute to the portfolio with its preview image and project link.
+- [ ] Add the SNH’26 participant badge to both certification views.

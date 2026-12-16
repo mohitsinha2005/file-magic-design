@@ -17,6 +17,7 @@ import certProductMgmt from "@/assets/certificates/cert-product-management-nextl
 import certWebRedesign from "@/assets/certificates/cert-iitm-website-redesign.png";
 import certInterHouseChess from "@/assets/certificates/cert-inter-house-chess.jpeg";
 import certInternship from "@/assets/certificates/cert-vertihub-internship.png";
+import certSpectovHackathon from "@/assets/certificates/spectov-national-hackathon-participant-badge.png.asset.json";
 
 const certifications = [
   {
@@ -26,6 +27,14 @@ const certifications = [
     image: certInternship,
     description: "Certificate of Completion of Internship awarded for a Software Intern tenure from 1st April 2026 to 1st June 2026, contributing to the design and implementation of engineering components for the Vertiport Management System Development project.",
     category: "Internship",
+  },
+  {
+    title: "Spectov National Hackathon ’26 — Participant Badge",
+    issuer: "Spectov National Hackathon",
+    date: "2026",
+    image: certSpectovHackathon.url,
+    description: "Participant badge for SNH’26, with AI, web development, and app development represented on the event badge.",
+    category: "Hackathon",
   },
   {
     title: "Inter-House Chess Championship - IITM Paradox'25",
