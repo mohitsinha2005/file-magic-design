@@ -66,16 +66,21 @@ const Hero = ({ profileImage, isVisible = true }: HeroProps) => {
               
               <motion.p
                 variants={itemVariants}
-                className="gradient-text text-xl md:text-2xl font-medium"
+                className="text-primary text-lg md:text-xl font-medium tracking-wide"
               >
-                AI & Data Science Professional
+                AI & Data Science
               </motion.p>
+
+              <motion.div variants={itemVariants} className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs sm:text-sm text-muted-foreground">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                BCA · BS in Data Science
+              </motion.div>
               
               <motion.p
                 variants={itemVariants}
                 className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-xl"
               >
-                I’m pursuing a BCA and a BS in Data Science, with a focus on Python, analytics, and practical AI. I enjoy turning complex data into clear, useful insights.
+                I build practical tools with Python, analytics, and AI—turning complex data into clear, useful insights. I’m pursuing a BCA and a BS in Data Science.
               </motion.p>
 
               {/* Action Buttons */}
@@ -149,7 +154,7 @@ const Hero = ({ profileImage, isVisible = true }: HeroProps) => {
                 width={720}
                 height={720}
                 loading="eager"
-                fetchPriority="high"
+                fetchpriority="high"
                 className="relative w-full h-full object-cover object-center transition-transform duration-700"
               />
             </div>

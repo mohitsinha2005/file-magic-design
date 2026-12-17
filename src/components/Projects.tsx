@@ -1,102 +1,126 @@
-import { Rocket, ExternalLink, Globe, Cloud, HeartPulse } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Brain, Cloud, HeartPulse } from "lucide-react";
+import { Link } from "react-router-dom";
 import ScrollReveal from "./ScrollReveal";
+import mohitcloudPreview from "@/assets/mohitcloud-preview.png";
+import mohitmedaiPreview from "@/assets/mohitmedai-preview.jpg";
+import neuroroutePreview from "@/assets/projects/neuroroute-preview.png.asset.json";
 
 const projects = [
   {
-    title: "MohitCloud",
+    title: "NeuroRoute",
+    domain: "neuroroute07.netlify.app",
     description:
-      "A professional cloud platform delivering modern web solutions with seamless performance, scalability, and cutting-edge design.",
-    url: "https://mohitcloud.in",
-    tags: ["Cloud Platform", "Web Development", "Full Stack"],
-    icon: Cloud,
-    gradient: "from-[hsl(var(--primary))] to-[hsl(var(--accent))]",
+      "An adaptive AI inference platform that routes requests across models, retrieval, and tools with confidence checks.",
+    url: "https://neuroroute07.netlify.app",
+    image: neuroroutePreview.url,
+    imageAlt: "NeuroRoute adaptive AI inference platform preview",
+    imageFit: "object-contain",
+    icon: Brain,
+    tags: ["Adaptive AI", "Model Routing", "Inference"],
   },
   {
     title: "MohitMedAI",
+    domain: "mohitmedai11.netlify.app",
     description:
-      "An AI-powered medical assistant platform that leverages machine learning to deliver intelligent healthcare insights and a modern user experience.",
+      "An AI-powered medical assistant exploring accessible healthcare insights and machine-learning applications.",
     url: "https://mohitmedai11.netlify.app",
-    tags: ["AI", "Healthcare", "Machine Learning"],
+    image: mohitmedaiPreview,
+    imageAlt: "MohitMedAI healthcare assistant preview",
+    imageFit: "object-cover",
     icon: HeartPulse,
-    gradient: "from-[hsl(var(--accent))] to-[hsl(var(--primary))]",
+    tags: ["Applied AI", "Healthcare", "Machine Learning"],
+  },
+  {
+    title: "MohitCloud",
+    domain: "mohitcloud.in",
+    description:
+      "A cloud platform focused on practical web solutions, modern interfaces, and reliable full-stack delivery.",
+    url: "https://mohitcloud.in",
+    image: mohitcloudPreview,
+    imageAlt: "MohitCloud platform preview",
+    imageFit: "object-cover",
+    icon: Cloud,
+    tags: ["Cloud", "Full Stack", "Web Development"],
   },
 ];
 
-const Projects = () => {
-  return (
-    <section id="projects" className="section">
-      <div className="section-container">
-        <ScrollReveal>
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary mb-4">
-              <Rocket size={18} />
-              <span className="text-sm font-medium">Portfolio Showcase</span>
-            </div>
-            <h2 className="section-title">Featured Projects</h2>
-            <p className="section-subtitle max-w-2xl mx-auto">
-              Practical applications of Data Science, AI, and Web Development expertise
+const Projects = () => (
+  <section id="projects" className="section">
+    <div className="section-container">
+      <ScrollReveal>
+        <div className="mb-10 flex flex-col gap-4 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary">Selected work</p>
+            <h2 className="section-title mb-3">Projects</h2>
+            <p className="section-subtitle mb-0 max-w-2xl text-base sm:text-lg">
+              Practical work across applied AI, healthcare, and cloud software.
             </p>
           </div>
-        </ScrollReveal>
+          <Link
+            to="/projects"
+            className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-medium text-muted-foreground transition-colors hover:text-primary sm:self-auto"
+          >
+            View all projects <ArrowRight size={16} />
+          </Link>
+        </div>
+      </ScrollReveal>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {projects.map((project, index) => (
-            <ScrollReveal key={index} delay={0.2 + index * 0.15} direction="up">
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-              >
-                <div className="relative p-6 rounded-2xl border border-border/40 bg-card/60 backdrop-blur-md hover:border-primary/60 hover:shadow-[0_0_40px_-10px_hsl(var(--primary)/0.3)] transition-all duration-500 h-full">
-                  {/* Glow effect */}
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        {projects.map((project, index) => (
+          <ScrollReveal key={project.title} delay={index * 0.08} direction="up">
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${project.title} project (opens in a new tab)`}
+              className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <div className="aspect-[16/9] overflow-hidden border-b border-border bg-secondary/40">
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  width={1200}
+                  height={675}
+                  loading="lazy"
+                  decoding="async"
+                  className={`h-full w-full ${project.imageFit} transition-transform duration-500 group-hover:scale-[1.025]`}
+                />
+              </div>
 
-                  <div className="relative z-10">
-                    {/* Icon */}
-                    <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${project.gradient} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
-                      <project.icon size={28} className="text-white" />
-                    </div>
-
-                    {/* Title + Link */}
-                    <div className="flex items-center gap-2 mb-3">
-                      <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <div className="mb-3 flex items-start justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-secondary text-primary">
+                      <project.icon size={19} aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="truncate text-lg font-semibold text-foreground transition-colors group-hover:text-primary">
                         {project.title}
                       </h3>
-                      <ExternalLink size={16} className="text-muted-foreground group-hover:text-primary transition-colors" />
-                    </div>
-
-                    {/* URL */}
-                    <div className="flex items-center gap-1.5 mb-4">
-                      <Globe size={13} className="text-primary/70" />
-                      <span className="text-sm text-primary/70 font-mono">{project.url.replace('https://', '')}</span>
-                    </div>
-
-                    {/* Description */}
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-5">
-                      {project.description}
-                    </p>
-
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-3 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary border border-primary/20"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+                      <p className="truncate text-xs text-muted-foreground">{project.domain}</p>
                     </div>
                   </div>
+                  <ArrowUpRight size={18} className="mt-1 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />
                 </div>
-              </a>
-            </ScrollReveal>
-          ))}
-        </div>
+
+                <p className="mb-5 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="rounded-md border border-border bg-secondary/60 px-2.5 py-1 text-xs text-muted-foreground">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </a>
+          </ScrollReveal>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Projects;
