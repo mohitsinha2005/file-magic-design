@@ -154,7 +154,6 @@ const Hero = ({ profileImage, isVisible = true }: HeroProps) => {
                 width={720}
                 height={720}
                 loading="eager"
-                fetchpriority="high"
                 className="relative w-full h-full object-cover object-center transition-transform duration-700"
               />
             </div>

@@ -22,7 +22,7 @@ const ProjectsPage = () => {
       <Navigation />
 
       {/* Hero Header */}
-      <section className="page-header-3d pt-32 pb-20 px-4">
+      <section className="page-header-3d pt-28 pb-14 px-4 sm:pt-32 sm:pb-16">
         <div className="max-w-6xl mx-auto">
           <Link to="/" className="inline-flex items-center text-muted-foreground hover:text-primary transition-colors mb-8 opacity-0 animate-fade-up">
             <ArrowLeft size={18} className="mr-2" />
@@ -30,15 +30,15 @@ const ProjectsPage = () => {
           </Link>
           
           <div className="perspective-1000">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary mb-6 animate-bounce-in">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-card text-primary mb-5">
               <Rocket size={20} />
-              <span className="font-medium">Portfolio Showcase</span>
+              <span className="text-sm font-medium">Selected work</span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold text-foreground mb-6 opacity-0 animate-tilt-in font-heading">
-              Featured <span className="gradient-text glow-text">Projects</span>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-5 font-heading">
+              Projects
             </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl opacity-0 animate-slide-in-3d delay-200">
-              Practical applications of Data Science, Machine Learning, and Web Development expertise.
+            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl">
+              Selected work across applied AI, healthcare, data science, and cloud software.
             </p>
           </div>
         </div>
@@ -46,14 +46,14 @@ const ProjectsPage = () => {
 
       {/* Featured Project */}
       <section className="py-16 px-4">
-        <div className="max-w-6xl mx-auto space-y-10">
+        <div className="max-w-6xl mx-auto space-y-8 sm:space-y-10">
           <a
             href="https://mohitcloud.in"
             target="_blank"
             rel="noopener noreferrer"
             className="group block max-w-4xl mx-auto"
           >
-            <div data-tilt className="relative rounded-3xl border border-border/40 bg-card/60 backdrop-blur-md overflow-hidden hover:border-primary/60 hover:shadow-[0_0_60px_-15px_hsl(var(--primary)/0.3)] transition-all duration-500">
+            <div data-tilt className="relative overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40">
               {/* Project Image */}
               <div className="relative overflow-hidden">
                 <AspectRatio ratio={16 / 9}>
@@ -111,7 +111,7 @@ const ProjectsPage = () => {
             rel="noopener noreferrer"
             className="group block max-w-4xl mx-auto"
           >
-            <div data-tilt className="relative rounded-3xl border border-border/40 bg-card/60 backdrop-blur-md overflow-hidden hover:border-primary/60 hover:shadow-[0_0_60px_-15px_hsl(var(--primary)/0.3)] transition-all duration-500">
+            <div data-tilt className="relative overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40">
               <div className="relative overflow-hidden">
                 <AspectRatio ratio={16 / 9}>
                   <img
@@ -166,7 +166,7 @@ const ProjectsPage = () => {
             rel="noopener noreferrer"
             className="group block max-w-4xl mx-auto"
           >
-            <div data-tilt className="relative rounded-3xl border border-border/40 bg-card/60 backdrop-blur-md overflow-hidden hover:border-primary/60 hover:shadow-[0_0_60px_-15px_hsl(var(--primary)/0.3)] transition-all duration-500">
+            <div data-tilt className="relative overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40">
               <div className="relative overflow-hidden bg-background">
                 <AspectRatio ratio={16 / 9}>
                   <img
@@ -218,9 +218,9 @@ const ProjectsPage = () => {
       </section>
 
       {/* More Coming Soon */}
-      <section className="py-16 px-4">
+      <section className="py-12 px-4 sm:py-16">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl font-bold text-foreground mb-10 text-center font-heading">More Projects Coming Soon</h2>
+          <h2 className="text-2xl font-bold text-foreground mb-8 text-center font-heading">Areas of focus</h2>
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {[
               { icon: Brain, title: "Machine Learning", desc: "Predictive modeling & classification", color: "from-blue-500/20 to-cyan-500/20" },
@@ -230,16 +230,16 @@ const ProjectsPage = () => {
               <div
                 key={index}
                 data-tilt
-                className="group relative p-8 rounded-2xl border border-dashed border-border/50 bg-muted/20 hover:border-primary/50 hover:bg-primary/5 transition-all duration-500"
+                className="group relative p-6 sm:p-8 rounded-xl border border-border bg-card hover:border-primary/40 transition-all duration-300"
               >
                 <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${item.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
                 <div className="relative flex flex-col items-center text-center">
-                  <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-all duration-300">
+                  <div className="w-12 h-12 rounded-lg bg-secondary border border-border flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
                     <item.icon size={28} className="text-primary" />
                   </div>
                   <h3 className="text-lg font-bold text-foreground mb-2 font-heading">{item.title}</h3>
                   <p className="text-sm text-muted-foreground">{item.desc}</p>
-                  <div className="mt-4 flex items-center gap-2 text-primary text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="mt-4 flex items-center gap-2 text-primary text-sm font-medium">
                     <Plus size={16} />
                     <span>Coming Soon</span>
                   </div>
@@ -253,7 +253,7 @@ const ProjectsPage = () => {
       {/* Skills Preview */}
       <section className="py-16 px-4 bg-card">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="p-12 rounded-3xl bg-gradient-to-br from-primary/5 to-primary/10 border border-primary/20">
+          <div className="p-6 sm:p-10 rounded-xl bg-card border border-border">
             <h3 className="text-2xl font-bold text-foreground mb-6 font-heading">
               Technical Skills Ready to Deploy
             </h3>
