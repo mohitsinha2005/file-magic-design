@@ -3,6 +3,7 @@ import { Mail, ArrowRight, Download } from "lucide-react";
 import { motion } from "framer-motion";
 import SafeCanvas from "./SafeCanvas";
 import CodeTyping from "./CodeTyping";
+import { useIsMobile } from "@/hooks/use-mobile";
 const Hero3D = lazy(() => import("./Hero3D"));
 
 interface HeroProps {
@@ -11,6 +12,9 @@ interface HeroProps {
 }
 
 const Hero = ({ profileImage, isVisible = true }: HeroProps) => {
+  const isMobile = useIsMobile();
+  const isCompactViewport = typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -41,7 +45,7 @@ const Hero = ({ profileImage, isVisible = true }: HeroProps) => {
 
   return (
     <section id="home" className="hero-section min-h-screen flex items-center section relative overflow-hidden">
-      {isVisible && (
+      {isVisible && !isMobile && !isCompactViewport && (
         <SafeCanvas>
           <Suspense fallback={null}><Hero3D /></Suspense>
         </SafeCanvas>
@@ -68,19 +72,19 @@ const Hero = ({ profileImage, isVisible = true }: HeroProps) => {
                 variants={itemVariants}
                 className="text-primary text-lg md:text-xl font-medium tracking-wide"
               >
-                AI & Data Science
+                Data Science · Applied AI
               </motion.p>
 
               <motion.div variants={itemVariants} className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs sm:text-sm text-muted-foreground">
                 <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-                BCA · BS in Data Science
+                BCA · BS Data Science @ IIT Madras
               </motion.div>
               
               <motion.p
                 variants={itemVariants}
                 className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-xl"
               >
-                I build practical tools with Python, analytics, and AI—turning complex data into clear, useful insights. I’m pursuing a BCA and a BS in Data Science.
+                I’m a data science student at IIT Madras, also pursuing a BCA. I use Python, analytics, and AI to turn complex data into practical tools and clear insights.
               </motion.p>
 
               {/* Action Buttons */}

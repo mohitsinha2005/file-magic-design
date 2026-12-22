@@ -2,15 +2,22 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 const LINES = [
   "import pandas as pd",
+  "from sklearn.model_selection import train_test_split",
+  "from sklearn.metrics import accuracy_score",
   "from sklearn.ensemble import RandomForestClassifier",
   "",
-  "df = pd.read_csv('insights.csv')",
+  "df = pd.read_csv('dataset.csv')",
   "X, y = df.drop('target', axis=1), df['target']",
+  "X_train, X_test, y_train, y_test = train_test_split(",
+  "    X, y, test_size=0.2, random_state=42",
+  ")",
   "",
-  "model = RandomForestClassifier(n_estimators=300)",
-  "model.fit(X, y)",
-  "print(f'accuracy: {model.score(X, y):.2%}')",
-  "# >> accuracy: 96.4%",
+  "model = RandomForestClassifier(random_state=42)",
+  "model.fit(X_train, y_train)",
+  "predictions = model.predict(X_test)",
+  "accuracy = accuracy_score(y_test, predictions)",
+  "print(f'holdout accuracy: {accuracy:.2%}')",
+  "# Evaluate on data the model has not seen",
 ];
 
 const KEYWORDS = /\b(import|from|as|def|return|for|in|if|else|print|None|True|False)\b/;
